@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSCO 고객 Inquiry 검토 및 수주판단 시스템</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">POSCO</span>
+            <span class="logo-subtitle">Inquiry 검토 & 수주판단 시스템</span>
+        </div>
+        <div class="header-right">
+            <span class="user-info">사용자: 김철수</span>
+            <span class="date" id="currentDate"></span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Panel 1: Customer & Inquiry Info -->
+        <section class="panel" id="customerInquiryPanel">
+            <div class="panel-header">
+                <h2>고객 & Inquiry 정보</h2>
+                <span class="panel-icon">👤</span>
+            </div>
+            <div class="panel-content">
+                <div class="combined-selects">
+                    <div class="select-group">
+                        <label for="customerSelect">고객:</label>
+                        <select id="customerSelect">
+                            <option value="C001">삼성중공업</option>
+                            <option value="C002">현대자동차</option>
+                            <option value="C003">대우조선해양</option>
+                            <option value="C004">기아자동차</option>
+                        </select>
+                    </div>
+                    <div class="select-group">
+                        <label for="inquirySelect">Inquiry:</label>
+                        <select id="inquirySelect">
+                            <option value="INQ-2026-0001">INQ-2026-0001</option>
+                            <option value="INQ-2026-0002">INQ-2026-0002</option>
+                            <option value="INQ-2026-0003">INQ-2026-0003</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>고객 정보</h4>
+                    <div class="info-grid-3col">
+                        <div class="info-item-compact">
+                            <span class="label">고객코드</span>
+                            <span class="value" id="custCode">C001</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">고객명</span>
+                            <span class="value" id="custName">삼성중공업</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">업종</span>
+                            <span class="value" id="custType">조선</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">담당자</span>
+                            <span class="value" id="custContact">박영희</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">신용등급</span>
+                            <span class="value grade-a" id="custCredit">A+</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">거래실적</span>
+                            <span class="value" id="custHistory">15년 (VIP)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4>Inquiry 정보</h4>
+                    <div class="info-grid-3col">
+                        <div class="info-item-compact">
+                            <span class="label">상태</span>
+                            <span class="value status-review" id="inqStatus">검토중</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">제품</span>
+                            <span class="value" id="inqProduct">후판</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">강종</span>
+                            <span class="value" id="inqGrade">AH36</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">두께(mm)</span>
+                            <span class="value" id="inqThickness">25.0</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">폭(mm)</span>
+                            <span class="value" id="inqWidth">3,200</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">길이(mm)</span>
+                            <span class="value" id="inqLength">12,000</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">수량</span>
+                            <span class="value"><span id="inqQuantity">500</span>톤</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">납기요청</span>
+                            <span class="value" id="inqDelivery">2026-03-15</span>
+                        </div>
+                        <div class="info-item-compact">
+                            <span class="label">접수일</span>
+                            <span class="value" id="inqDate">2026-01-10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="special-requirements">
+                    <span class="label">특기사항</span>
+                    <p id="inqNotes">선급 인증 필요 (LR, DNV), 표면품질 엄격관리 요청</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 2: Production/Quality/Optimization (Tabbed) -->
+        <section class="panel" id="analysisPanel">
+            <div class="panel-header">
+                <h2>생산/품질/최적화</h2>
+                <span class="panel-icon">📊</span>
+            </div>
+            <div class="panel-content">
+                <div class="main-tabs">
+                    <button class="main-tab-btn active" onclick="switchMainTab('production')">생산실적</button>
+                    <button class="main-tab-btn" onclick="switchMainTab('quality')">품질예측</button>
+                    <button class="main-tab-btn" onclick="switchMainTab('optimization')">최적화</button>
+                </div>
+
+                <!-- Production Tab -->
+                <div class="main-tab-content" id="productionTab">
+                    <div class="search-filters">
+                        <div class="filter-row">
+                            <input type="text" id="searchGrade" placeholder="강종">
+                            <input type="number" id="searchThickness" placeholder="두께">
+                            <input type="number" id="searchWidth" placeholder="폭">
+                            <input type="date" id="searchDateFrom">
+                            <input type="date" id="searchDateTo">
+                            <button class="btn-search" onclick="searchProduction()">조회</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="productionTable">
+                            <thead>
+                                <tr>
+                                    <th>생산일</th>
+                                    <th>강종</th>
+                                    <th>두께</th>
+                                    <th>폭</th>
+                                    <th>수량</th>
+                                    <th>품질</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productionTableBody">
+                                <tr><td>2026-01-08</td><td>AH36</td><td>25.0</td><td>3,200</td><td>120톤</td><td><span class="quality-good">양호</span></td></tr>
+                                <tr><td>2026-01-05</td><td>AH36</td><td>24.0</td><td>3,100</td><td>85톤</td><td><span class="quality-good">양호</span></td></tr>
+                                <tr><td>2026-01-02</td><td>AH32</td><td>25.0</td><td>3,200</td><td>150톤</td><td><span class="quality-warning">보통</span></td></tr>
+                                <tr><td>2025-12-28</td><td>AH36</td><td>26.0</td><td>3,000</td><td>200톤</td><td><span class="quality-good">양호</span></td></tr>
+                                <tr><td>2025-12-25</td><td>DH36</td><td>20.0</td><td>3,200</td><td>180톤</td><td><span class="quality-good">양호</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="search-summary">
+                        <span>조회: <strong id="searchCount">5</strong>건</span>
+                        <span>평균 품질율: <strong id="avgQuality">96.5%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Quality Tab -->
+                <div class="main-tab-content hidden" id="qualityTab">
+                    <div class="quality-layout">
+                        <div class="prediction-left">
+                            <div class="prediction-gauge">
+                                <svg viewBox="0 0 100 50" class="gauge-svg">
+                                    <path d="M10,50 A40,40 0 0,1 90,50" fill="none" stroke="#E1E5EB" stroke-width="8"/>
+                                    <path d="M10,50 A40,40 0 0,1 90,50" fill="none" stroke="url(#gaugeGradient)" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="15" id="gaugeArc"/>
+                                    <defs>
+                                        <linearGradient id="gaugeGradient">
+                                            <stop offset="0%" stop-color="#00B050"/>
+                                            <stop offset="50%" stop-color="#FFA500"/>
+                                            <stop offset="100%" stop-color="#E53935"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="gauge-value" id="qualityScore">94.2%</div>
+                                <div class="gauge-label">예측 품질율</div>
+                            </div>
+                            <div class="confidence-box">
+                                <span class="conf-label">AI 신뢰도</span>
+                                <span class="conf-value">92.8%</span>
+                            </div>
+                        </div>
+                        <div class="prediction-right">
+                            <div class="detail-item">
+                                <span class="detail-label">표면결함</span>
+                                <div class="progress-bar"><div class="progress-fill low" style="width: 8%"></div></div>
+                                <span class="detail-value">2.1%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">내부결함</span>
+                                <div class="progress-bar"><div class="progress-fill low" style="width: 5%"></div></div>
+                                <span class="detail-value">1.3%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">치수불량</span>
+                                <div class="progress-bar"><div class="progress-fill medium" style="width: 10%"></div></div>
+                                <span class="detail-value">2.4%</span>
+                            </div>
+                            <div class="prediction-recommendation">
+                                <h4>AI 권고사항</h4>
+                                <p>현재 조건에서 품질 목표 달성 가능. 표면품질 향상을 위해 압연온도 5°C 상향 권장.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optimization Tab -->
+                <div class="main-tab-content hidden" id="optimizationTab">
+                    <div class="optimization-tabs">
+                        <button class="tab-btn active" onclick="switchOptTab('process')">공정 파라미터</button>
+                        <button class="tab-btn" onclick="switchOptTab('cost')">비용 최적화</button>
+                        <button class="tab-btn" onclick="switchOptTab('schedule')">생산 일정</button>
+                    </div>
+                    <div class="tab-content" id="processTab">
+                        <div class="param-grid">
+                            <div class="param-item">
+                                <span class="param-label">가열온도</span>
+                                <span class="param-current">1,180°C</span>
+                                <span class="param-arrow">→</span>
+                                <span class="param-optimal">1,185°C</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">압연온도</span>
+                                <span class="param-current">1,050°C</span>
+                                <span class="param-arrow">→</span>
+                                <span class="param-optimal">1,055°C</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">압연속도</span>
+                                <span class="param-current">2.8 m/s</span>
+                                <span class="param-arrow">→</span>
+                                <span class="param-optimal">2.7 m/s</span>
+                            </div>
+                            <div class="param-item">
+                                <span class="param-label">냉각속도</span>
+                                <span class="param-current">15°C/s</span>
+                                <span class="param-arrow">→</span>
+                                <span class="param-optimal">14°C/s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content hidden" id="costTab">
+                        <div class="cost-summary">
+                            <div class="cost-item">
+                                <span class="cost-label">예상 생산비용</span>
+                                <span class="cost-value">₩425,000,000</span>
+                            </div>
+                            <div class="cost-item">
+                                <span class="cost-label">최적화 후 비용</span>
+                                <span class="cost-value highlight">₩412,500,000</span>
+                            </div>
+                            <div class="cost-item savings">
+                                <span class="cost-label">예상 절감액</span>
+                                <span class="cost-value">₩12,500,000 (2.9%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content hidden" id="scheduleTab">
+                        <div class="schedule-timeline">
+                            <div class="timeline-item"><span class="timeline-date">01/15</span><span class="timeline-desc">원료 투입</span></div>
+                            <div class="timeline-item"><span class="timeline-date">01/20</span><span class="timeline-desc">제강 완료</span></div>
+                            <div class="timeline-item"><span class="timeline-date">02/01</span><span class="timeline-desc">압연 시작</span></div>
+                            <div class="timeline-item"><span class="timeline-date">02/15</span><span class="timeline-desc">정정/검사</span></div>
+                            <div class="timeline-item"><span class="timeline-date">03/01</span><span class="timeline-desc">출하 가능</span></div>
+                        </div>
+                    </div>
+                    <div class="optimization-actions">
+                        <button class="btn-apply">최적화 적용</button>
+                        <button class="btn-simulate">시뮬레이션</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel 3: Chat -->
+        <section class="panel chat-panel" id="chatPanel">
+            <div class="panel-header">
+                <h2>AI 어시스턴트</h2>
+                <span class="panel-icon">💬</span>
+            </div>
+            <div class="panel-content chat-content">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            안녕하세요! POSCO AI 어시스턴트입니다. 고객정보, Inquiry, 생산실적, 품질 등에 대해 질문해 주세요.
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <div class="quick-queries">
+                        <button class="quick-btn" onclick="sendQuickQuery('이 고객의 최근 3개월 주문 이력을 알려줘')">최근 주문이력</button>
+                        <button class="quick-btn" onclick="sendQuickQuery('동일 규격 생산 이력 조회')">동일규격 이력</button>
+                        <button class="quick-btn" onclick="sendQuickQuery('품질 위험 요소 분석')">품질위험 분석</button>
+                        <button class="quick-btn" onclick="sendQuickQuery('납기 준수 가능여부 분석')">납기 분석</button>
+                        <button class="quick-btn" onclick="sendQuickQuery('유사 제품 재고 현황')">재고 현황</button>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="질문을 입력하세요..." onkeypress="handleChatKeypress(event)">
+                        <button class="btn-send" onclick="sendChatMessage()">전송</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="decision-area">
+            <span class="decision-label">수주 판단:</span>
+            <button class="btn-decision approve" onclick="makeDecision('approve')">수주 승인</button>
+            <button class="btn-decision review" onclick="makeDecision('review')">추가 검토</button>
+            <button class="btn-decision reject" onclick="makeDecision('reject')">수주 불가</button>
+        </div>
+        <div class="footer-info">
+            <span>© 2026 POSCO AI Product Design System</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
